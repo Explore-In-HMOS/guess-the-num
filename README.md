@@ -1,3 +1,5 @@
+> **Note:** To access all shared projects, get information about environment setup, and view other guides, please visit [Explore-In-HMOS Index](https://github.com/Explore-In-HMOS/hmos-index).
+
 # Guess the Num Game
 
 **Guess the Num Game** is a HarmonyOS wearable number guessing game designed for small circular screens. It includes
