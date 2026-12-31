@@ -269,6 +269,9 @@ export class GameRepository extends GameRepositoryStateSupport {
   consumeLifecycleBanner(): string {
     const state = this.readState();
     const banner = state.profile.pendingLifecycleBanner;
+    if (banner === '' && state.profile.lifecycleBanner === '') {
+      return '';
+    }
     state.profile.pendingLifecycleBanner = '';
     state.profile.lifecycleBanner = banner;
     this.writeState(state);
@@ -277,6 +280,9 @@ export class GameRepository extends GameRepositoryStateSupport {
 
   clearLifecycleBanner(): void {
     const state = this.readState();
+    if (state.profile.pendingLifecycleBanner === '' && state.profile.lifecycleBanner === '') {
+      return;
+    }
     state.profile.pendingLifecycleBanner = '';
     state.profile.lifecycleBanner = '';
     this.writeState(state);
@@ -290,6 +296,9 @@ export class GameRepository extends GameRepositoryStateSupport {
 
   clearTimedSessionBackgroundStarted(): void {
     const state = this.readState();
+    if (state.profile.timedSessionBackgroundStartedAt === 0) {
+      return;
+    }
     state.profile.timedSessionBackgroundStartedAt = 0;
     this.writeState(state);
   }
@@ -297,6 +306,9 @@ export class GameRepository extends GameRepositoryStateSupport {
   consumeTimedSessionBackgroundElapsed(now: number): number {
     const state = this.readState();
     const startedAt = state.profile.timedSessionBackgroundStartedAt;
+    if (startedAt === 0) {
+      return 0;
+    }
     if (startedAt <= 0 || now <= startedAt) {
       state.profile.timedSessionBackgroundStartedAt = 0;
       this.writeState(state);
@@ -325,6 +337,9 @@ export class GameRepository extends GameRepositoryStateSupport {
 
   setLifecycleBanner(message: string): void {
     const state = this.readState();
+    if (state.profile.lifecycleBanner === message) {
+      return;
+    }
     state.profile.lifecycleBanner = message;
     this.writeState(state);
   }
